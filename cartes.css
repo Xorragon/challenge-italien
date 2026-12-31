@@ -60,3 +60,6 @@ header button.download{background:transparent;max-width:230px;overflow:hidden;te
 .account p{margin:0 0 14px;font-size:14px;color:#55594f}.account .account-error{color:#a33118;font-size:15px}.account-error:empty{display:none}
 .account .primary{width:100%;justify-content:center;font-size:17px}.account .primary:disabled{opacity:.6}.account .fc-link{display:block;margin:10px auto 0}
 .account-close{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:var(--green);font-size:18px}.account-close:hover{background:#eeeee0}
+/* Bouton « écouter » sur les cartes */
+.fc-tile{position:relative}.fc-tile>.say{position:absolute;top:9px;right:9px;color:#1b2a20}.fc-tile>.fc-word{padding-right:34px}.fc-tile>.say:hover{background:#ffffff80}
+.fc-face .say{margin-top:18px;width:52px;height:52px;color:#1b2a20;background:#ffffff8c}.fc-face .say:hover{background:#ffffffd9}.fc-tile>.say.is-playing,.fc-face .say.is-playing{background:var(--green);color:#fffdf4}

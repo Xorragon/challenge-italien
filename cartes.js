@@ -89,7 +89,7 @@ const Cartes = (() => {
   // L'association n'apparaît que si elle existe ; on l'ajoute avec le crayon ou à l'étape « j'associe »
   const assocHtml = id => !store.assoc ? '' : `<div class="fc-assoc" data-assoc="${esc(id)}">${card(id).a ? `<button type="button" class="fc-assoc-text" data-edit title="Modifier mon association">${esc(card(id).a)}</button>` : ''}</div>`;
   const face = (id, side) => { const w = words.get(id); return side === 'it'
-    ? `<b class="fc-word" lang="it">${esc(w.it)}</b><span class="fc-pron">${esc(w.pronunciation)}</span>${assocHtml(id)}`
+    ? `<b class="fc-word" lang="it">${esc(w.it)}</b><span class="fc-pron">${esc(w.pronunciation)}</span>${assocHtml(id)}${Voix.button(w.it)}`
     : `<b class="fc-word">${esc(w.fr)}</b>`; };
   const other = side => side === 'it' ? 'fr' : 'it';
   const settings = () => `<div class="fc-seg" role="group" aria-label="Sens de révision"><button type="button" data-dir="it" aria-pressed="${store.dir === 'it'}">Italien → Français</button><button type="button" data-dir="fr" aria-pressed="${store.dir === 'fr'}">Français → Italien</button></div><button type="button" class="fc-toggle" data-toggle-assoc aria-pressed="${store.assoc}">${store.assoc ? 'Masquer' : 'Afficher'} mes associations</button>`;
@@ -127,12 +127,13 @@ const Cartes = (() => {
   function learn() {
     return `<button type="button" class="step" data-home>← Mes cartes</button>
     <div class="fc-title"><h2>Jour ${learnDay} : j’associe.</h2></div>
-    <ul class="fc-learn">${dayIds(learnDay).map((id, i) => { const w = words.get(id); return `<li class="fc-tile" style="${color(id)}"><b class="fc-word" lang="it">${esc(w.it)}</b><span class="fc-pron">${esc(w.pronunciation)}</span><span class="fc-fr">${esc(w.fr)}</span><input id="fc-a${i}" type="text" maxlength="160" autocomplete="off" data-assoc-input="${esc(id)}" value="${esc(card(id).a || '')}" aria-label="Mon association pour ${esc(w.it)}" placeholder="Association (facultatif)"></li>`; }).join('')}</ul>
+    <ul class="fc-learn">${dayIds(learnDay).map((id, i) => { const w = words.get(id); return `<li class="fc-tile" style="${color(id)}">${Voix.button(w.it)}<b class="fc-word" lang="it">${esc(w.it)}</b><span class="fc-pron">${esc(w.pronunciation)}</span><span class="fc-fr">${esc(w.fr)}</span><input id="fc-a${i}" type="text" maxlength="160" autocomplete="off" data-assoc-input="${esc(id)}" value="${esc(card(id).a || '')}" aria-label="Mon association pour ${esc(w.it)}" placeholder="Association (facultatif)"></li>`; }).join('')}</ul>
     <button type="button" class="primary" data-test-day>Me tester sur ces mots →</button>${storageNote()}`;
   }
 
   // Chaque carte passe une fois : ✓ la met au vert, ✕ la laisse rouge
-  function start(ids) { session = {ids: [...ids], at: 0, missed: [], back: false, busy: false}; screen = 'session'; draw(); focusMain(); }
+  const toTop = () => { if (matchMedia('(max-width:600px)').matches) scrollTo(0, 0); };
+  function start(ids) { session = {ids: [...ids], at: 0, missed: [], back: false, busy: false}; screen = 'session'; draw(); toTop(); focusMain(); }
   function play() {
     const id = session.ids[session.at], side = store.dir, total = session.ids.length;
     return `<div class="fc-top"><button type="button" class="step" data-home>← Mes cartes</button><span>${session.at + 1} / ${total}</span></div>
@@ -184,7 +185,7 @@ const Cartes = (() => {
   root.addEventListener('click', e => {
     const hit = s => e.target.closest(s); let el;
     if (el = hit('[data-learn]')) { pendingDay = +el.dataset.learn; return; }   // lien depuis la page du jour
-    if (!location.hash.startsWith('#cartes')) return;
+    if (!location.hash.startsWith('#cartes') || hit('[data-say]')) return;
     if (el = hit('[data-edit]')) edit(el.closest('[data-assoc]'));
     else if (el = hit('[data-pen]')) edit(el.closest('[data-tile]').querySelector('[data-assoc]'));
     else if (hit('input,select,label')) return;
@@ -215,8 +216,8 @@ const Cartes = (() => {
   document.addEventListener('visibilitychange', () => { if (document.hidden) return; badge(); if (screen === 'home' && root.querySelector('.fc-panels') && !root.querySelector('.fc-assoc input')) draw(); });
   window.addEventListener('storage', e => { if (e.key !== KEY) return; load(); badge(); if (screen === 'home' && root.querySelector('.fc-panels')) draw(); });
 
-  function show(name) { screen = name; if (name !== 'session') session = null; draw(); root.scrollIntoView({block: 'start'}); }
-  function badge() { const n = allCards().filter(isDue).length, b = document.querySelector('#fc-badge'); if (b) b.textContent = n ? `(${n} à revoir)` : ''; }
+  function show(name) { screen = name; if (name !== 'session') session = null; draw(); if (matchMedia('(max-width:600px)').matches) toTop(); else root.scrollIntoView({block: 'start'}); }
+  function badge() { const n = allCards().filter(isDue).length, b = document.querySelector('#fc-badge'); if (!b) return; b.textContent = n ? `(${n} à revoir)` : ''; if (n) b.dataset.n = n; else delete b.dataset.n; }
 
   // Appelé par app.js quand l'onglet s'ouvre ; day = jour choisi dans le parcours
   function open(day) { session = null; flipped.clear(); screen = pendingDay ? 'learn' : 'home'; learnDay = pendingDay || day || 1; pendingDay = null; draw(); if (screen === 'learn') root.scrollIntoView({block: 'start'}); }

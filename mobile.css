@@ -1,0 +1,65 @@
+/* Téléphone uniquement : ce fichier n'est chargé que sous 600 px de large (voir index.html). */
+body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+header{min-height:58px;padding:6px 16px}
+header .brand{font-size:22px}
+.scooter{width:46px}
+.download{min-height:44px}
+main{padding:0 16px}
+
+/* Accueil réduit à un bandeau, visible seulement sur le parcours */
+.hero{display:grid;grid-template-columns:54% 46%;align-items:center;gap:0;padding:8px 0 4px}
+.hero .eyebrow,.hero p,.hero .primary,.stats{display:none}
+.hero h1{margin:0;max-width:none}
+.landscape{margin:0;width:100%}
+body:not([data-tab=parcours]) .hero{display:none}
+body:not([data-tab=parcours]) main{padding-top:20px}
+
+/* Navigation en bas de l'écran */
+.tabs{position:fixed;z-index:20;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:0;padding:4px 4px env(safe-area-inset-bottom);background:#fffdf8;border:0;border-top:1px solid var(--line);box-shadow:0 -6px 20px #635d3917}
+.tabs a,.tabs a:last-child{grid-column:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;padding:5px 1px;font-size:11px;line-height:1.2;color:#55594f;position:relative;white-space:nowrap}
+.tabs a.active{color:var(--green);font-weight:700}
+.tabs a.active:after{top:-4px;bottom:auto;left:22%;right:22%;height:3px;border-radius:0 0 4px 4px}
+.tab-icon{display:block}.tab-full,.tabs a:not([data-tab=cartes]) small{display:none}.tab-short{display:inline}
+.tabs #fc-badge{font-size:0;position:absolute;top:3px;left:calc(50% + 5px)}
+.tabs #fc-badge[data-n]:after{content:attr(data-n);display:block;min-width:18px;padding:0 5px;border-radius:10px;background:var(--orange);color:#fff;font:700 11px/18px 'DM Sans',sans-serif;text-align:center}
+
+/* Parcours */
+.journey-head{margin-bottom:14px}.journey-head h2{display:none}
+.journey-head .progress-box{display:flex;align-items:center;gap:12px;font-size:13px}.journey-head #progress-label{white-space:nowrap}
+.journey-head .progress-track{flex:1;height:9px;margin:0}
+.journey{gap:14px}
+.calendar{background:none;border:0;padding:0;min-width:0}.calendar h3,.legend{display:none}
+.day-grid{display:flex;gap:7px;max-height:none;overflow-x:auto;overflow-y:hidden;margin:0 -16px;padding:4px 16px 8px;scrollbar-width:none;overscroll-behavior-x:contain}
+.day-grid::-webkit-scrollbar{display:none}
+.day-btn{flex:0 0 48px;min-height:48px;font-size:15px}
+.day-btn.today:not(.selected){border:2px solid var(--orange)}
+.card{padding:18px 15px}
+.day-top{margin-bottom:12px}
+.card h2,#day-content .card>h2{font-size:20px;margin-bottom:18px}
+.card h3{font-size:18px}
+.activity{margin-top:20px;padding-top:20px}
+.cards-link,.publish{width:100%;justify-content:center;text-align:center;min-height:48px;display:flex;align-items:center}
+.section-head{margin-bottom:20px}.section-head h2,#view>h2{font-size:26px}
+.day-bottom .primary{font-size:14px;min-height:48px}.day-bottom .checkline{font-size:14px;min-height:44px}
+
+/* Bouton son en bas à droite : le mot garde toute la largeur */
+.words .word>b{padding-right:0}.words .word>.say{top:auto;bottom:4px;right:4px}.words .word>.pronunciation:last-child{padding-right:34px}
+.detail-body>.words .word>.say{top:8px;bottom:auto}
+
+/* Cartes : la carte et les réponses tiennent sur un écran */
+.fc-panels{gap:12px;margin-bottom:18px}.fc-count b{font-size:38px}
+.fc-actions button{flex:1 1 100%;justify-content:center;min-height:48px}
+.fc-bar{margin-bottom:20px}
+.fc-top{margin-bottom:14px}
+.fc-face{min-height:min(300px,38vh);padding:24px 16px}
+.fc-answers{margin-top:16px}.fc-answers button{min-height:60px}
+.fc-bar-center{margin-top:18px}
+.fc-learn .fc-tile{min-height:0;padding:14px 15px 15px}
+.fc-learn+.primary{width:100%;justify-content:center;min-height:52px}
+.fc-title{margin:16px 0 14px}.fc-title h2{font-size:25px}
+
+footer{margin-top:70px;padding-bottom:14px}
+.say-toast{bottom:calc(80px + env(safe-area-inset-bottom))}
+@media(max-width:380px){.words .word>b{font-size:15px;letter-spacing:-.3px}}
+.day-bottom .checkline{flex:1 1 100%}.day-bottom>:last-child{flex:1 1 100%;display:flex;gap:8px}.day-bottom .primary{flex:1;justify-content:center}
+.cards-link{font-size:14px;padding-inline:8px}

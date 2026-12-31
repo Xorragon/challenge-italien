@@ -91,3 +91,13 @@ header:after{width:100%}@media(min-width:1620px){header:after{width:calc(100vw -
 /* Consigne des 2 phrases, avec le lien pour les publier */
 .ask{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-bottom:16px}.activity .ask p{margin:0;flex:1 1 260px}
 .publish{display:inline-flex;align-items:center;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+/* Bouton « écouter » */
+.say{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:#5d7a58;flex:none}
+.say:hover{background:#e6ead9;color:var(--green)}.say.is-playing{background:var(--green);color:#fffdf4}
+.word,.word-example,.model-example,.field{position:relative}
+.word>.say{position:absolute;top:8px;right:8px}.word>b{padding-right:36px}
+.word-example,.activity .model .model-example{padding-right:44px}.word-example>.say{position:absolute;top:4px;right:-10px}.model-example>.say{position:absolute;top:8px;right:-6px}
+.field:has(>.say){padding-right:44px}.field>.say{position:absolute;top:-6px;right:0}
+.say-toast{position:fixed;z-index:30;left:50%;bottom:26px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:#1b2a20;color:#fffdf4;border-radius:12px;padding:13px 18px;font-size:15px;box-shadow:0 10px 30px #0000003d}
+/* Icônes et libellés courts : téléphone seulement (mobile.css) */
+.tab-icon,.tab-short{display:none}
