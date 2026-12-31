@@ -88,3 +88,6 @@ footer p,footer span{font-size:12px;color:#536348}
 /* Pas de barre de défilement horizontale sous Windows */
 header:after{width:100%}@media(min-width:1620px){header:after{width:calc(100vw - 20px)}}
 @media(max-width:350px){header{gap:6px;padding-inline:12px}header .brand{font-size:21px}.scooter{width:44px}.download{padding-inline:9px}}
+/* Consigne des 2 phrases, avec le lien pour les publier */
+.ask{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-bottom:16px}.activity .ask p{margin:0;flex:1 1 260px}
+.publish{display:inline-flex;align-items:center;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
