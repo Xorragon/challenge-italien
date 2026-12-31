@@ -6,6 +6,7 @@ Site du challenge : https://xorragon.github.io/challenge-italien/
 - `app.js` : le parcours, les leçons et le vocabulaire
 - `voix.js` : le bouton « écouter »
 - `mobile.css` : la mise en page sur téléphone (sous 600 px)
+- `bot/` : la question du jour envoyée sur Discord chaque matin (secret GitHub `DISCORD_WEBHOOK`)
 - `cartes.js` : les cartes mémoire et la répétition espacée
 - `sauvegarde.js` : les comptes (pseudo et mot de passe) et la sauvegarde en ligne (Supabase)
 

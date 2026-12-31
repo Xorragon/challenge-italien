@@ -1,0 +1,35 @@
+name: Question du jour sur Discord
+
+on:
+  schedule:
+    # Heures UTC : 8 h 07 à Paris en hiver, puis 9 h 37 si le premier passage n'a pas marché
+    - cron: '7 7 * * *'
+    - cron: '37 8 * * *'
+  workflow_dispatch:
+    inputs:
+      jour:
+        description: 'Jour à publier (vide = aujourd’hui)'
+        required: false
+      essai:
+        description: 'Essai : afficher le message sans l’envoyer'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency: question-discord
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 bot/publier.py
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          GITHUB_TOKEN: ${{ github.token }}
+          JOUR: ${{ inputs.jour }}
+          ESSAI: ${{ inputs.essai }}
