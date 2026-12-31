@@ -75,7 +75,7 @@ footer p,footer span{font-size:12px;color:#536348}
 .activity .model-pattern{color:var(--green);font-size:18px;font-weight:600;line-height:1.75}
 .slot{color:var(--orange);font-weight:500;border-bottom:2px dotted var(--orange);padding:0 2px}
 .activity .model .model-example{border-top:1px solid #e3dccd;margin-top:12px;padding-top:11px;font-size:15px;line-height:1.55}
-.model-example span{display:block;font-size:12px;color:#636857}.model-example b{display:block;font-weight:600;color:#292b26}.model-example em{display:block;font-style:normal;color:#55594f}
+.model-example b{display:block;font-weight:600;color:#292b26}.model-example em{display:block;font-style:normal;color:#55594f}
 @media(max-width:600px){.model{padding:14px 13px}.activity .model-pattern{font-size:16px}.activity .model-example{font-size:14px}}
 /* Leçon : la vidéo d'abord, les explications ensuite */
 .lesson-video{border-bottom:1px solid var(--line);margin-bottom:26px;padding-bottom:26px}
@@ -101,3 +101,9 @@ header:after{width:100%}@media(min-width:1620px){header:after{width:calc(100vw -
 .say-toast{position:fixed;z-index:30;left:50%;bottom:26px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:#1b2a20;color:#fffdf4;border-radius:12px;padding:13px 18px;font-size:15px;box-shadow:0 10px 30px #0000003d}
 /* Icônes et libellés courts : téléphone seulement (mobile.css) */
 .tab-icon,.tab-short{display:none}
+/* Petits mots des phrases : en couleur au début, traduction au survol */
+.mini{cursor:help}.mini.is-new{color:#2a6a94}.mini.is-new:focus-visible{outline:2px solid #2a6a94;outline-offset:2px;border-radius:3px}
+.mini-tip{position:fixed;z-index:25;left:0;top:0;background:#1b2a20;color:#fffdf4;border-radius:8px;padding:6px 12px;font-size:15px;line-height:1.35;pointer-events:none;box-shadow:0 6px 18px #0000002e}
+.mini-tip[hidden]{display:none}
+.group .publish{margin-top:6px}
+.detail-body>.cards-link{margin-bottom:8px}

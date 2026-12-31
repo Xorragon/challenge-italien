@@ -63,3 +63,5 @@ footer{margin-top:70px;padding-bottom:14px}
 @media(max-width:380px){.words .word>b{font-size:15px;letter-spacing:-.3px}}
 .day-bottom .checkline{flex:1 1 100%}.day-bottom>:last-child{flex:1 1 100%;display:flex;gap:8px}.day-bottom .primary{flex:1;justify-content:center}
 .cards-link{font-size:14px;padding-inline:8px}
+/* Petits mots plus faciles à toucher */
+.mini{padding:7px 3px;margin:0 -3px}
