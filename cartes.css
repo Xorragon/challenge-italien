@@ -48,12 +48,15 @@
 @media(max-width:600px){.tabs a:last-child{grid-column:1/-1}.fc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fc-learn{grid-template-columns:1fr}.fc-tile{padding:14px 13px 4px;min-height:146px}.fc-word{font-size:18px}.fc-seg{display:flex;width:100%}.fc-seg button{flex:1;padding:10px 6px;font-size:14px}.fc-toggle{width:100%}.fc-list-head label{flex-wrap:wrap}.fc-face{min-height:270px;padding:34px 18px}}
 @media(prefers-reduced-motion:reduce){.fc-card{transition:none}}
 .fc-panels.fc-one{grid-template-columns:minmax(0,560px)}
-/* Code de sauvegarde */
-.fc-code{background:#f3f1e4;border:1px solid #ddd9c4;border-radius:12px;padding:14px 18px;margin:0 0 26px;font-size:15px}
-.fc-code p{margin:4px 0 6px;font-size:14px;color:#55594f}.fc-code-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
-.fc-code b{font-size:19px;letter-spacing:.06em;color:var(--green)}.fc-code-status{font-size:13px;color:#55594f}
-.fc-link{border:0;background:transparent;color:var(--green);text-decoration:underline;text-underline-offset:3px;padding:8px 0;min-height:44px;font-size:15px}
-.fc-code form{border-top:1px solid #ddd9c4;margin-top:8px;padding-top:12px}.fc-code form:first-child{border:0;margin:0;padding:0}.fc-code label{display:block;font-weight:600;margin-bottom:7px}
-.fc-code input{border:1px solid #c8cfb7;border-radius:9px;background:#fffef9;color:#1b2a20;padding:10px 13px;font-size:17px;letter-spacing:.06em;text-transform:uppercase;width:190px;max-width:100%}
-.fc-code .primary{font-size:15px;min-height:46px}.fc-code .fc-code-error{color:#a33118;margin:8px 0 0}.fc-code .fc-code-error:empty{display:none}
+/* Compte */
+.fc-code{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;background:#f3f1e4;border:1px solid #ddd9c4;border-radius:12px;padding:14px 18px;margin:0 0 26px;font-size:15px}.fc-code p{margin:0}
 .fc-done+.fc-code{max-width:640px;margin:22px auto 0}
+.fc-link{border:0;background:transparent;color:var(--green);text-decoration:underline;text-underline-offset:3px;padding:8px 0;min-height:44px;font-size:15px}
+header button.download{background:transparent;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.account{width:min(420px,calc(100vw - 32px));border:1px solid var(--line);border-radius:18px;background:#fffdf8;color:var(--ink);padding:30px 30px 22px;box-shadow:0 24px 60px #1b2a2040}
+.account::backdrop{background:#14281d8c}
+.account h2{font-size:26px;margin:0 36px 20px 0;overflow-wrap:anywhere}.account label{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
+.account input{width:100%;border:1px solid #c8cfb7;border-radius:10px;background:#fffef9;color:#1b2a20;font-size:17px;padding:12px 14px;margin:0 0 16px}
+.account p{margin:0 0 14px;font-size:14px;color:#55594f}.account .account-error{color:#a33118;font-size:15px}.account-error:empty{display:none}
+.account .primary{width:100%;justify-content:center;font-size:17px}.account .primary:disabled{opacity:.6}.account .fc-link{display:block;margin:10px auto 0}
+.account-close{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:var(--green);font-size:18px}.account-close:hover{background:#eeeee0}

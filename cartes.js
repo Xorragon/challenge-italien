@@ -118,8 +118,7 @@ const Cartes = (() => {
         <p lang="it">${dayWords.map(id => esc(words.get(id).it)).join(' · ')}</p>
         <div class="fc-actions"><button type="button" class="${due ? 'step' : 'primary'}" data-learn-day>${known === dayWords.length ? 'Revoir ces mots' : `Apprendre ces ${dayWords.length} mots`}</button></div></article>
     </div>
-    ${Sauvegarde.html()}
-    ${ids.length ? `<div class="fc-bar">${settings()}</div>
+    ${ids.length ? `${Sauvegarde.html()}<div class="fc-bar">${settings()}</div>
     <div class="fc-list-head"><h3>Toutes mes cartes (${ids.length})</h3><label>Trier <select id="fc-sort"><option value="heat" ${store.sort === 'heat' ? 'selected' : ''}>de la plus rouge à la plus verte</option><option value="day" ${store.sort === 'day' ? 'selected' : ''}>par jour du challenge</option><option value="az" ${store.sort === 'az' ? 'selected' : ''}>par ordre alphabétique</option></select></label></div>
     <ul class="fc-grid">${ids.map(tile).join('')}</ul>` : ''}
     ${storageNote()}`;
