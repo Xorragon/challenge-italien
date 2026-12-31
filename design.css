@@ -107,3 +107,6 @@ header:after{width:100%}@media(min-width:1620px){header:after{width:calc(100vw -
 .mini-tip[hidden]{display:none}
 .group .publish{margin-top:6px}
 .detail-body>.cards-link{margin-bottom:8px}
+/* Mots au choix pour compléter les phrases des premiers jours */
+.activity .model .choices{display:flex;flex-wrap:wrap;gap:4px 18px;margin:8px 0 0;font-size:15px;line-height:1.5;color:#55594f}
+.choices-name{flex:0 0 100%;color:var(--orange);font-size:13px}.choice b{color:#292b26;font-weight:600}

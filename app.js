@@ -31,7 +31,9 @@ const small=(text,day,own={})=>splitSmall(text).map(([t,k])=>{const fr=k&&(own[k
 const pattern=(s,day,own)=>outsideSlots(s).map(p=>p[0]==='['?`<span class="slot" lang="fr">${esc(p.slice(1,-1))}</span>`:small(p,day,own)).join('');
 // Jours guidés : les structures sont affichées. Ensuite, chacun écrit ses phrases et les exemples se déplient à la demande.
 const GUIDED_DAYS=5;
-const modelList=d=>`<ol class="models">${d.models.map(m=>`<li class="model"><p class="model-pattern" lang="it">${pattern(m.pattern,d.day,m.small)}</p><div class="model-example">${Voix.button(m.it)}<b lang="it">${small(m.it,d.day,m.small)}</b><em>${esc(m.fr)}</em></div></li>`).join('')}</ol>`;
+// Premiers jours : des mots italiens au choix pour chaque trou, puisqu'on n'a pas encore de vocabulaire
+const choices=m=>Object.entries(m.choices||{}).map(([slot,list],i,all)=>`<p class="choices">${all.length>1?`<span class="choices-name">${esc(slot)}</span>`:''}${list.map(([it,fr])=>`<span class="choice"><b lang="it">${esc(it)}</b> ${esc(fr)}</span>`).join('')}</p>`).join('');
+const modelList=d=>`<ol class="models">${d.models.map(m=>`<li class="model"><p class="model-pattern" lang="it">${pattern(m.pattern,d.day,m.small)}</p>${choices(m)}<div class="model-example">${Voix.button(m.it)}<b lang="it">${small(m.it,d.day,m.small)}</b><em>${esc(m.fr)}</em></div></li>`).join('')}</ol>`;
 // Salon Discord : les 2 phrases du jour et les activités de groupe
 const DISCORD='https://discord.com/channels/768139320715903008/1587938248884355134';
 const publish=`<a class="step publish" href="${DISCORD}" data-discord target="_blank" rel="noopener noreferrer">Publier sur Discord ↗</a>`;
