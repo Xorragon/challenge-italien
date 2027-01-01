@@ -1,0 +1,29 @@
+name: Régler l'image du bot (une seule fois)
+on:
+  workflow_dispatch:
+    inputs:
+      image:
+        required: true
+permissions: {}
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, urllib.error, urllib.request
+          image = json.load(open(os.environ['GITHUB_EVENT_PATH']))['inputs']['image']
+          url = os.environ['DISCORD_WEBHOOK'].strip().split('?')[0]
+          def appel(methode, corps=None):
+              r = urllib.request.Request(url, json.dumps(corps).encode() if corps else None, {'Content-Type': 'application/json', 'User-Agent': 'AndiamoBot (https://xorragon.github.io/challenge-italien/, 1.0)'}, method=methode)
+              try:
+                  return json.load(urllib.request.urlopen(r, timeout=30))
+              except urllib.error.HTTPError as e:
+                  sys.exit(f'Discord a refusé (erreur {e.code}).')
+          etat = lambda w: f"nom={w['name']} image={'oui' if w.get('avatar') else 'non'} salon={w['channel_id']}"
+          print('avant :', etat(appel('GET')))
+          print('après :', etat(appel('PATCH', {'name': 'Andiamo Bot', 'avatar': 'data:image/png;base64,' + image})))
+          PY

@@ -33,7 +33,7 @@ def message(jour):
         '',
         f'Mots du jour : {mots}',
         *([f'Activité de groupe : {groupe}'] if groupe else []),
-        f'Répondez ici avec vos 2 phrases ! [Ouvrir le site](<{SITE}>)',
+        f'-# [Leçon et cartes du jour](<{SITE}>)',
     ])
 
 
