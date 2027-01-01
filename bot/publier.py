@@ -51,7 +51,8 @@ def deja_publie():
 def envoyer(webhook, texte):
     lien = urllib.parse.urlsplit(webhook)
     suite = urllib.parse.urlencode([*urllib.parse.parse_qsl(lien.query), ('wait', 'true')])
-    corps = {'username': 'Andiamo', 'avatar_url': SITE + 'assets/icone-192.png', 'content': texte, 'allowed_mentions': {'parse': []}}
+    # L'image du bot se règle dans Discord (Intégrations > Webhooks)
+    corps = {'username': 'Andiamo Bot', 'content': texte, 'allowed_mentions': {'parse': []}}
     demande = urllib.request.Request(urllib.parse.urlunsplit(lien._replace(query=suite)), json.dumps(corps).encode(),
                                      {'Content-Type': 'application/json', 'User-Agent': AGENT})
     try:
