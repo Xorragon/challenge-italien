@@ -22,19 +22,8 @@ def jour_du_challenge():
 
 
 def message(jour):
-    cours = json.loads((RACINE / 'data.js').read_text('utf8').split('=', 1)[1].rsplit(';', 1)[0])
     question = json.loads((RACINE / 'bot/questions.json').read_text('utf8'))[jour - 1]
-    mots = ' · '.join(m['it'] for m in cours['base'][(jour - 1) * 6:jour * 6])
-    groupe = cours['days'][jour - 1]['group']
-    return '\n'.join([
-        f'## Jour {jour} / 50',
-        f"**{question['it']}**",
-        question['fr'],
-        '',
-        f'Mots du jour : {mots}',
-        *([f'Activité de groupe : {groupe}'] if groupe else []),
-        f'-# [Leçon et cartes du jour](<{SITE}>)',
-    ])
+    return f"## Jour {jour} / 50\n**{question['it']}**\n{question['fr']}"
 
 
 def deja_publie():
