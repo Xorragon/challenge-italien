@@ -1,0 +1,32 @@
+name: Transfert du lien Discord (une seule fois)
+on:
+  workflow_dispatch:
+    inputs:
+      cle:
+        required: true
+permissions:
+  contents: read
+jobs:
+  transfert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, sys, urllib.error, urllib.request
+          cle = json.load(open(os.environ['GITHUB_EVENT_PATH']))['inputs']['cle']
+          js = open('sauvegarde.js', encoding='utf8').read()
+          api = re.search(r"API = '(https://[^']+)'", js)[1]
+          pub = re.search(r"'((?:eyJ|sb_publishable_)[^']+)'", js)[1]
+          lien = os.environ['DISCORD_WEBHOOK'].strip().split('?')[0]
+          h = {'Content-Type': 'application/json', 'apikey': pub}
+          if pub.startswith('eyJ'): h['Authorization'] = 'Bearer ' + pub
+          r = urllib.request.Request(api + 'andiamo_recevoir_lien', json.dumps({'p_cle': cle, 'p_lien': lien}).encode(), h)
+          try:
+              print('résultat :', urllib.request.urlopen(r, timeout=30).read().decode())
+          except urllib.error.HTTPError as e:
+              sys.exit(f"refusé ({e.code}) : {json.load(e).get('message', '')[:80]}")
+          PY

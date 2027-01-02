@@ -2,10 +2,7 @@ name: Question du jour sur Discord
 run-name: ${{ inputs.essai && 'Essai' || 'Question du jour' }} ${{ inputs.jour }}
 
 on:
-  schedule:
-    # Heures UTC : 8 h 07 à Paris en hiver, puis 9 h 37 si le premier passage n'a pas marché
-    - cron: '7 7 * * *'
-    - cron: '37 8 * * *'
+  # L'envoi de chaque matin (8 h) est fait par Supabase : voir bot/LISEZ-MOI.md. Ici, c'est seulement pour publier à la main.
   workflow_dispatch:
     inputs:
       jour:
