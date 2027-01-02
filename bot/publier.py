@@ -26,15 +26,16 @@ def message(jour):
     return f"## Jour {jour} / 50\n**{question['it']}**\n{question['fr']}"
 
 
-def deja_publie():
-    """Le 2e passage du matin ne sert que si le 1er n'a pas marché."""
+def deja_publie(jour):
+    """Évite un doublon si la question est déjà partie aujourd'hui, à la main ou automatiquement."""
     if os.environ.get('GITHUB_EVENT_NAME') != 'schedule':
         return False
     url = (f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/actions/workflows/question-discord.yml/runs?"
-           + urllib.parse.urlencode({'event': 'schedule', 'status': 'success', 'created': f'>={aujourd_hui()}'}))
+           + urllib.parse.urlencode({'status': 'success', 'created': f'>={aujourd_hui()}', 'per_page': 100}))
     demande = urllib.request.Request(url, headers={'Authorization': f"Bearer {os.environ['GITHUB_TOKEN']}", 'User-Agent': AGENT})
     with urllib.request.urlopen(demande, timeout=30) as r:
-        return json.load(r)['total_count'] > 0
+        titres = {t['display_title'].strip() for t in json.load(r)['workflow_runs']}
+    return bool(titres & {'Question du jour', f'Question du jour {jour}'})   # titres fixés par run-name (les essais en ont un autre)
 
 
 def envoyer(webhook, texte):
@@ -69,8 +70,8 @@ def main():
         sys.exit(absent)
     if not re.fullmatch(r'https://(\w+\.)?discord(app)?\.com/api/webhooks/\d+/[\w-]+(\?\S*)?', webhook):
         sys.exit('Le secret DISCORD_WEBHOOK n’est pas un lien de webhook Discord.')
-    if deja_publie():
-        return print('\n(Déjà publié ce matin.)')
+    if deja_publie(jour):
+        return print('\n(Déjà publié aujourd’hui.)')
     envoyer(webhook, texte)
     print('\n(Publié sur Discord.)')
 
